@@ -1,24 +1,21 @@
 import { useNavigate } from 'react-router-dom';
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from 'recharts';
 import { useData } from '../context/DataContext';
+import ThemeToggle from '../components/ThemeToggle';
 import './BarGraph.css';
 
 const BarGraph = () => {
   const navigate = useNavigate();
-  const { data, loading } = useData();
+  const { data, loading, selectedItem } = useData();
 
-  // Get first 10 employees and extract salary data
-  const chartData = data?.slice(0, 10).map((item, index) => {
-    // Try to find a salary-like field
-    const salary = item.salary || item.Salary || item.SALARY || item.wage || item.Wage || 
-                  item.amount || parseFloat(item.amount) || (index + 1) * 10000;
-    const name = item.name || item.Name || item.employee_name || item.EmployeeName || 
-                item.first_name || item.FirstName || `Employee ${index + 1}`;
+  const chartData = data.slice(0, 10).map((item, index) => {
+    const salary = item.salary || 0;
+    const name = item.name || `Employee ${index + 1}`;
     return {
       name: String(name).substring(0, 15),
       salary: parseFloat(salary) || 0
     };
-  }) || [];
+  });
 
   const handleBack = () => {
     navigate('/list');
@@ -29,17 +26,8 @@ const BarGraph = () => {
       <div className="bargraph-container">
         <div className="loading">
           <div className="spinner"></div>
-          <p>Loading chart data...</p>
+          <p>Loading chart...</p>
         </div>
-      </div>
-    );
-  }
-
-  if (!data || data.length === 0) {
-    return (
-      <div className="bargraph-container">
-        <div className="no-data">No data available</div>
-        <button onClick={handleBack} className="btn btn-primary">Back to List</button>
       </div>
     );
   }
@@ -49,6 +37,7 @@ const BarGraph = () => {
       <header className="bargraph-header">
         <button onClick={handleBack} className="btn btn-secondary">← Back</button>
         <h1>📊 Salary Bar Graph</h1>
+        <ThemeToggle />
       </header>
 
       <div className="bargraph-content">
@@ -64,19 +53,19 @@ const BarGraph = () => {
                   textAnchor="end" 
                   interval={0}
                   height={80}
-                  style={{ fontSize: '12px' }}
+                  style={{ fontSize: '12px', fill: 'currentColor' }}
                 />
-                <YAxis />
+                <YAxis style={{ fontSize: '12px', fill: 'currentColor' }} />
                 <Tooltip 
                   contentStyle={{ 
                     backgroundColor: '#fff', 
-                    border: '1px solid #667eea',
-                    borderRadius: '5px'
+                    border: '1px solid #1a1a2e',
+                    borderRadius: '5px',
+                    color: '#1a1a2e'
                   }}
-                  formatter={(value) => [`$${value.toLocaleString()}`, 'Salary']}
                 />
                 <Legend />
-                <Bar dataKey="salary" fill="#667eea" name="Salary ($)" />
+                <Bar dataKey="salary" fill="#1a1a2e" name="Salary ($)" />
               </BarChart>
             </ResponsiveContainer>
           </div>

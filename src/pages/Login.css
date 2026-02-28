@@ -1,33 +1,33 @@
 .login-container {
-  width: 100%;
-  min-height: 100vh;
   display: flex;
   justify-content: center;
   align-items: center;
-  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
-  padding: 1rem;
+  min-height: 100vh;
+  background: var(--bg-primary);
+  position: relative;
+  transition: background 0.3s;
+}
+
+.theme-toggle-wrapper {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
 }
 
 .login-box {
-  background: white;
-  padding: 1.5rem;
+  background: var(--card-bg);
+  padding: 2rem;
   border-radius: 10px;
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+  box-shadow: 0 10px 25px var(--shadow-color);
   width: 100%;
   max-width: 400px;
-}
-
-@media (min-width: 768px) {
-  .login-box {
-    padding: 2rem;
-  }
+  transition: background 0.3s;
 }
 
 .login-box h1 {
   text-align: center;
-  color: #1a1a2e;
+  color: var(--card-text);
   margin-bottom: 1.5rem;
-  font-size: 1.5rem;
 }
 
 .form-group {
@@ -37,48 +37,56 @@
 .form-group label {
   display: block;
   margin-bottom: 0.5rem;
-  color: #1a1a2e;
-  font-weight: 600;
-  font-size: 0.9rem;
+  color: var(--card-text);
+  font-weight: 500;
 }
 
 .form-group input {
   width: 100%;
   padding: 0.75rem;
-  border: 2px solid #ddd;
+  border: 2px solid var(--border-color);
   border-radius: 5px;
   font-size: 1rem;
   box-sizing: border-box;
-  color: #1a1a2e;
-  background: #f9f9f9;
+  background: var(--input-bg);
+  color: var(--card-text);
+  transition: border-color 0.3s, background 0.3s;
 }
 
 .form-group input:focus {
   outline: none;
-  border-color: #1a1a2e;
+  border-color: var(--primary-btn);
 }
 
 .error-message {
-  color: #dc3545;
+  color: #e74c3c;
   text-align: center;
   margin-bottom: 1rem;
-  font-size: 0.9rem;
-  font-weight: 500;
 }
 
 .login-button {
   width: 100%;
   padding: 0.75rem;
-  background: #1a1a2e;
+  background: var(--primary-btn);
   color: white;
   border: none;
   border-radius: 5px;
   font-size: 1rem;
   cursor: pointer;
   transition: background 0.3s;
-  font-weight: 600;
 }
 
 .login-button:hover {
-  background: #0f0f1a;
+  background: #333;
+}
+
+.login-hint {
+  margin-top: 1rem;
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+.login-hint p {
+  margin: 0;
 }

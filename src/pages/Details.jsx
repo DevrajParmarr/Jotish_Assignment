@@ -1,18 +1,17 @@
 import { useState, useRef, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useData } from '../context/DataContext';
-import { usePhoto } from '../context/PhotoContext';
+import ThemeToggle from '../components/ThemeToggle';
 import './Details.css';
 
 const Details = () => {
   const navigate = useNavigate();
   const { selectedItem } = useData();
-  const { savePhoto } = usePhoto();
   const videoRef = useRef(null);
   const [stream, setStream] = useState(null);
+  const [capturedImage, setCapturedImage] = useState(null);
 
   useEffect(() => {
-    // Cleanup camera on unmount
     return () => {
       if (stream) {
         stream.getTracks().forEach(track => track.stop());
@@ -53,11 +52,9 @@ const Details = () => {
     const ctx = canvas.getContext('2d');
     ctx.drawImage(videoRef.current, 0, 0);
     const imageData = canvas.toDataURL('image/png');
-    
-    // Save to context
-    savePhoto(imageData);
+    setCapturedImage(imageData);
     stopCamera();
-    navigate('/photo-result');
+    navigate('/photo-result', { state: { image: imageData } });
   };
 
   const handleBack = () => {
@@ -81,6 +78,7 @@ const Details = () => {
       <header className="details-header">
         <button onClick={handleBack} className="btn btn-secondary">← Back</button>
         <h1>📋 Employee Details</h1>
+        <ThemeToggle />
       </header>
 
       <div className="details-content">
@@ -100,7 +98,7 @@ const Details = () => {
           <h2>📷 Camera</h2>
           <p className="camera-instruction">Take a photo to capture the moment</p>
           
-          {!stream && (
+          {!stream && !capturedImage && (
             <button onClick={startCamera} className="btn btn-primary btn-large">
               📷 Open Camera
             </button>

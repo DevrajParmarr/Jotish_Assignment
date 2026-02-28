@@ -82,6 +82,16 @@
   background: #c82333;
 }
 
+.btn-clear {
+  background: #6c757d;
+  color: white;
+  padding: 0.5rem 0.8rem;
+}
+
+.btn-clear:hover {
+  background: #5a6268;
+}
+
 .list-content {
   padding: 1rem;
   width: 100%;
@@ -115,7 +125,7 @@
 
 .list-content h2 {
   color: white;
-  margin-bottom: 0.5rem;
+  margin-bottom: 1rem;
   font-size: 1.2rem;
 }
 
@@ -125,10 +135,95 @@
   }
 }
 
+/* Search and Filter Section */
+.search-filter-section {
+  background: white;
+  border-radius: 12px;
+  padding: 1rem;
+  margin-bottom: 1rem;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+@media (min-width: 768px) {
+  .search-filter-section {
+    padding: 1.5rem;
+  }
+}
+
+.search-box {
+  display: flex;
+  align-items: center;
+  background: #f5f5f5;
+  border-radius: 8px;
+  padding: 0.5rem 1rem;
+  margin-bottom: 1rem;
+  border: 2px solid transparent;
+  transition: border-color 0.3s;
+}
+
+.search-box:focus-within {
+  border-color: #1a1a2e;
+}
+
+.search-icon {
+  font-size: 1.2rem;
+  margin-right: 0.5rem;
+}
+
+.search-input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  font-size: 0.9rem;
+  color: #1a1a2e;
+  outline: none;
+}
+
+@media (min-width: 768px) {
+  .search-input {
+    font-size: 1rem;
+  }
+}
+
+.search-input::placeholder {
+  color: #999;
+}
+
+.filter-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.filter-select {
+  padding: 0.6rem 1rem;
+  border: 2px solid #ddd;
+  border-radius: 8px;
+  background: white;
+  color: #1a1a2e;
+  font-size: 0.85rem;
+  cursor: pointer;
+  min-width: 140px;
+  transition: border-color 0.3s;
+}
+
+.filter-select:focus {
+  outline: none;
+  border-color: #1a1a2e;
+}
+
+@media (min-width: 768px) {
+  .filter-select {
+    font-size: 0.9rem;
+    min-width: 160px;
+  }
+}
+
 .record-count {
   color: #ccc;
   margin-bottom: 1rem;
-  font-size: 0.85rem;
+  font-size: 0.9rem;
 }
 
 .data-table {
@@ -186,6 +281,13 @@
 
 .clickable-row:hover {
   background: #e8e8e8;
+}
+
+.no-results {
+  text-align: center;
+  padding: 2rem !important;
+  color: #666;
+  font-style: italic;
 }
 
 .loading {

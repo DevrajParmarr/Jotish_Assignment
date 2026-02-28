@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import ThemeToggle from '../components/ThemeToggle';
 import './Login.css';
 
 const Login = () => {
@@ -21,8 +22,11 @@ const Login = () => {
 
   return (
     <div className="login-container">
+      <div className="theme-toggle-wrapper">
+        <ThemeToggle />
+      </div>
       <div className="login-box">
-        <h1>Login</h1>
+        <h1>🔐 Login</h1>
         <form onSubmit={handleSubmit}>
           <div className="form-group">
             <label htmlFor="username">Username</label>
@@ -49,6 +53,9 @@ const Login = () => {
           {error && <p className="error-message">{error}</p>}
           <button type="submit" className="login-button">Login</button>
         </form>
+        <div className="login-hint">
+          <p>Hint: Use testuser / Test123</p>
+        </div>
       </div>
     </div>
   );

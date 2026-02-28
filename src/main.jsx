@@ -3,7 +3,7 @@ import { createRoot } from 'react-dom/client'
 import { BrowserRouter } from 'react-router-dom'
 import { AuthProvider } from './context/AuthContext'
 import { DataProvider } from './context/DataContext'
-import { PhotoProvider } from './context/PhotoContext'
+import { ThemeProvider } from './context/ThemeContext'
 import './index.css'
 import App from './App.jsx'
 
@@ -12,9 +12,9 @@ createRoot(document.getElementById('root')).render(
     <BrowserRouter>
       <AuthProvider>
         <DataProvider>
-          <PhotoProvider>
+          <ThemeProvider>
             <App />
-          </PhotoProvider>
+          </ThemeProvider>
         </DataProvider>
       </AuthProvider>
     </BrowserRouter>
